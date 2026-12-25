@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budgeträknare - SimpleSave</title>
+    <link rel="stylesheet" href="styles/simpleSave.css" />
+    <link rel="stylesheet" href="styles/modal.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html"><img src="../public/logotransparent.png" alt="SimpleSave Logo" width="200" height="47" id="logo"></a>
+        <div class="header-links">
+            <a href="index.html">Hem</a>
+            <a href="#funktioner">Funktioner</a>
+            <a href="#om-oss">Om oss</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="login.html" class="non-auth-dependent">Logga in</a>
+            <a href="simpleSave.html" class="auth-dependent">Mitt konto</a>
+            <a href="#" id="logoutBtn" class="auth-dependent">Logga ut</a>
+            <span class="user-info auth-dependent">Välkommen, </span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="navbar">
+            <h2>Meny</h2>
+            <nav class="nav-links">
+                <a href="simpleSave.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Översikt
+                </a>
+                <a href="budgetraknare.html" class="nav-item active">
+                    <i class="fas fa-calculator"></i>
+                    Budgeträknare
+                </a>
+                <a href="sparade-budgets.html" class="nav-item">
+                    <i class="fas fa-save"></i>
+                    Sparade Budgetar
+                </a>
+                <a href="transaktioner.html" class="nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaktioner
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    Inställningar
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="dashboard-container">
+                <h1>Budgeträknare</h1>
+                <div class="budget-calculator">
+                    <!-- Inkomst sektion -->
+                    <div class="board income-section">
+                        <h2>
+                            <i class="fas fa-money-bill-wave"></i>
+                            Månadsinkomst
+                        </h2>
+                        <form id="incomeForm" class="budget-form">
+                            <div class="income-inputs">
+                                <div class="form-group">
+                                    <label for="monthlyIncome">Din månadsinkomst efter skatt (SEK)</label>
+                                    <input type="number" id="monthlyIncome" required min="0" step="100" placeholder="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="savingsGoal">Önskat sparmål per månad (SEK)</label>
+                                    <input type="number" id="savingsGoal" required min="0" step="100" placeholder="0">
+                                    <div class="savings-recommendation">
+                                        Rekommendation: Spara 10-20% av din inkomst
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="budget-preferences">
+                                <h3>Anpassa din budget</h3>
+                                <p class="preference-info">Dra i reglagen för att anpassa budgeten efter dina behov. Total fördelning måste vara 100%.</p>
+                                <div class="preference-sliders">
+                                    <div class="preference-group">
+                                        <label for="housingSlider">Boende</label>
+                                        <input type="range" id="housingSlider" min="0" max="100" value="30" class="preference-slider">
+                                        <div class="slider-values">
+                                            <span class="slider-percentage">30%</span>
+                                            <span class="slider-amount"></span>
+                                        </div>
+                                    </div>
+                                    <div class="preference-group">
+                                        <label for="foodSlider">Mat och livsmedel</label>
+                                        <input type="range" id="foodSlider" min="0" max="100" value="15" class="preference-slider">
+                                        <div class="slider-values">
+                                            <span class="slider-percentage">15%</span>
+                                            <span class="slider-amount"></span>
+                                        </div>
+                                    </div>
+                                    <div class="preference-group">
+                                        <label for="transportSlider">Transport</label>
+                                        <input type="range" id="transportSlider" min="0" max="100" value="10" class="preference-slider">
+                                        <div class="slider-values">
+                                            <span class="slider-percentage">10%</span>
+                                            <span class="slider-amount"></span>
+                                        </div>
+                                    </div>
+                                    <div class="preference-group">
+                                        <label for="entertainmentSlider">Nöjen</label>
+                                        <input type="range" id="entertainmentSlider" min="0" max="100" value="10" class="preference-slider">
+                                        <div class="slider-values">
+                                            <span class="slider-percentage">10%</span>
+                                            <span class="slider-amount"></span>
+                                        </div>
+                                    </div>
+                                    <div class="preference-group">
+                                        <label for="healthSlider">Hälsa</label>
+                                        <input type="range" id="healthSlider" min="0" max="100" value="5" class="preference-slider">
+                                        <div class="slider-values">
+                                            <span class="slider-percentage">5%</span>
+                                            <span class="slider-amount"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="total-percentage">
+                                    Total fördelning: <span id="totalPercentage">70</span>%
+                                    <div class="percentage-warning" style="display: none;">
+                                        Den totala fördelningen måste vara exakt 100%
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="calculate-btn">
+                                <i class="fas fa-calculator"></i>
+                                Beräkna budget
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Resultat sektion -->
+                    <div class="board result-section" style="display: none;">
+                        <h2>
+                            <i class="fas fa-chart-pie"></i>
+                            Din anpassade budget
+                        </h2>
+                        <div class="result-content">
+                            <div class="result-left">
+                                <div class="budget-summary">
+                                    <div class="summary-item">
+                                        <span class="summary-label">Total inkomst</span>
+                                        <span class="summary-value" id="totalIncome">0 kr</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Sparmål</span>
+                                        <span class="summary-value" id="savingsAmount">0 kr</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span class="summary-label">Att budgetera</span>
+                                        <span class="summary-value" id="budgetAmount">0 kr</span>
+                                    </div>
+                                </div>
+                                <div class="budget-visualization">
+                                    <canvas id="budgetChart"></canvas>
+                                </div>
+                            </div>
+                            <div class="result-right">
+                                <div class="budget-categories" id="budgetCategories">
+                                    <!-- Kategorier fylls i dynamiskt -->
+                                </div>
+                                <div class="result-actions">
+                                    <button id="saveBudgetBtn" class="save-budget-btn">
+                                        <i class="fas fa-save"></i>
+                                        Spara budget
+                                    </button>
+                                    <button id="adjustBudgetBtn" class="adjust-budget-btn">
+                                        <i class="fas fa-sliders-h"></i>
+                                        Justera budget
+                                    </button>
+                                </div>
+
+                                <!-- Modal för att spara budget -->
+                                <div id="saveBudgetModal" class="modal">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h3>
+                                                <i class="fas fa-save"></i>
+                                                Spara din budget
+                                            </h3>
+                                            <button type="button" class="close-btn" id="cancelSaveBtn">
+                                                <i class="fas fa-times"></i>
+                                            </button>
+                                        </div>
+                                        <form id="saveBudgetForm">
+                                            <div class="modal-body">
+                                                <div class="budget-summary-preview">
+                                                    <div class="preview-item">
+                                                        <span class="preview-label">Total inkomst:</span>
+                                                        <span class="preview-value" id="previewIncome"></span>
+                                                    </div>
+                                                    <div class="preview-item">
+                                                        <span class="preview-label">Sparmål:</span>
+                                                        <span class="preview-value" id="previewSavings"></span>
+                                                    </div>
+                                                    <div class="preview-item">
+                                                        <span class="preview-label">Att budgetera:</span>
+                                                        <span class="preview-value" id="previewBudget"></span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="budgetName">
+                                                        <i class="fas fa-tag"></i>
+                                                        Namnge din budget
+                                                    </label>
+                                                    <input type="text" 
+                                                           id="budgetName" 
+                                                           required 
+                                                           placeholder="T.ex. Budget för maj 2024"
+                                                           class="styled-input">
+                                                    <small class="input-help">Ge din budget ett beskrivande namn så att du enkelt kan hitta den senare</small>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="cancel-btn" id="cancelSaveBtn">
+                                                    <i class="fas fa-times"></i>
+                                                    Avbryt
+                                                </button>
+                                                <button type="submit" class="save-btn">
+                                                    <i class="fas fa-check"></i>
+                                                    Spara budget
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification">
+        <!-- Notifikationer kommer att läggas till här dynamiskt -->
+    </div>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/budgetraknare.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (!await Auth.protectPage()) {
+                return;
+            }
+            
+            await Auth.updateAuthUI();
+            
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                Auth.logout();
+            });
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt - SimpleSave</title>
+    <!-- Grundläggande styling -->
+    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/simpleSave.css">
+    <!-- Externa resurser -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Styling för användarinfo -->
+    <style>
+        .user-info {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #f0f7ff;
+            border-radius: 20px;
+            color: #0066cc;
+            font-weight: 500;
+            margin-left: 10px;
+            border: 1px solid #deeaff;
+        }
+        
+        .user-info i {
+            margin-right: 5px;
+        }
+        
+        #logoutBtn {
+            color: #e74c3c;
+        }
+        
+        #logoutBtn:hover {
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Huvudmeny -->
+    <div class="header">
+        <a href="index.html"><img src="../public/logotransparent.png" alt="SimpleSave Logo" width="200" height="47" id="logo"></a>
+        <div class="header-links">
+            <a href="index.html">Hem</a>
+            <a href="index.html#funktioner">Funktioner</a>
+            <a href="index.html#om-oss">Om oss</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="login.html" class="non-auth-dependent">Logga in</a>
+            <a href="simpleSave.html" class="auth-dependent" style="display: none;">Mitt konto</a>
+            <a href="#" id="logoutBtn" class="auth-dependent" style="display: none;">Logga ut</a>
+            <span class="user-info auth-dependent" style="display: none;">Välkommen, </span>
+        </div>
+    </div>
+
+    <main>
+        <!-- Kontaktformulär och info -->
+        <div class="contact-container">
+            <div class="contact-wrapper">
+                <!-- Kontaktinformation -->
+                <div class="contact-info">
+                    <h1>Kontakta oss</h1>
+                    <p>Har du frågor om SimpleSave eller behöver du hjälp? Kontakta vårt team via formuläret eller använd kontaktuppgifterna nedan.</p>
+                    
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <h3>E-post</h3>
+                                <p>support@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <h3>Telefon</h3>
+                                <p>Demo</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <h3>Adress</h3>
+                                <p>Malmö, Sverige</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-method">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <h3>Öppettider</h3>
+                                <p>Måndag-Fredag: 9:00 - 17:00<br>Helger: Stängt</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formulär -->
+                <div class="contact-form">
+                    <h2>Skicka meddelande</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Namn</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">E-post</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Ämne</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Meddelande</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="primary-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Skicka meddelande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="../public/logotransparent.png" alt="SimpleSave Logo" width="150">
+                <p>Enkel budgetering för alla</p>
+            </div>
+            <div class="footer-links">
+                <h3>Snabblänkar</h3>
+                <ul>
+                    <li><a href="index.html">Hem</a></li>
+                    <li><a href="index.html#funktioner">Funktioner</a></li>
+                    <li><a href="index.html#om-oss">Om oss</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSave.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="scripts/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Kolla om användaren är inloggad och uppdatera UI
+            if (window.Auth) {
+                await Auth.updateAuthUI();
+                
+                // Hantera utloggningsknappen
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        Auth.logout();
+                    });
+                }
+                
+                // Fyll i användarinfo i formuläret om inloggad
+                const user = Auth.getCurrentUser();
+                if (user) {
+                    const nameField = document.getElementById('name');
+                    const emailField = document.getElementById('email');
+                    
+                    if (nameField && user.fullname) {
+                        nameField.value = user.fullname;
+                    }
+                    
+                    if (emailField && user.email) {
+                        emailField.value = user.email;
+                    }
+                }
+            }
+            
+            // Hantera formulärinlämning
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('Tack för ditt meddelande! Vi återkommer till dig så snart som möjligt.');
+                    contactForm.reset();
+                });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SimpleSave</title>
+    <link rel="stylesheet" href="styles/simpleSave.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html"><img src="../public/logotransparent.png" alt="SimpleSave Logo" width="200" height="47" id="logo"></a>
+        <div class="header-links">
+            <a href="index.html">Hem</a>
+            <a href="#funktioner">Funktioner</a>
+            <a href="#om-oss">Om oss</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="login.html" class="non-auth-dependent">Logga in</a>
+            <a href="simpleSave.html" class="auth-dependent">Mitt konto</a>
+            <a href="#" id="logoutBtn" class="auth-dependent">Logga ut</a>
+            <span class="user-info auth-dependent">Välkommen, </span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="navbar">
+            <h2>Meny</h2>
+            <nav class="nav-links">
+                <a href="simpleSave.html" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    Översikt
+                </a>
+                <a href="budgetraknare.html" class="nav-item">
+                    <i class="fas fa-calculator"></i>
+                    Budgeträknare
+                </a>
+                <a href="sparade-budgets.html" class="nav-item">
+                    <i class="fas fa-save"></i>
+                    Sparade Budgetar
+                </a>
+                <a href="transaktioner.html" class="nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaktioner
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    Inställningar
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="dashboard-container">
+                <h1>Din ekonomiska översikt</h1>
+                <div class="dashboard">
+                    <!-- Snabb transaktion -->
+                    <div class="board quick-transaction">
+                        <div class="quick-info">
+                            <h2>
+                                <i class="fas fa-bolt"></i>
+                                Snabb transaktion
+                        </div>
+                        <form id="quickTransactionForm" class="quick-transaction-form">
+                            <div class="form-group">
+                                <label for="quickAmount">Belopp (SEK)</label>
+                                <input type="number" id="quickAmount" required step="0.01" placeholder="0.00">
+                            </div>
+                            <div class="form-group">
+                                <label for="quickDescription">Beskrivning</label>
+                                <input type="text" id="quickDescription" required placeholder="T.ex. Matvaror">
+                            </div>
+                            <div class="form-group">
+                                <label for="quickCategory">Utgiftskategori</label>
+                                <select id="quickCategory" required>
+                                    <option value="">Välj kategori</option>
+                                    <option value="Boende">Boende</option>
+                                    <option value="Mat">Mat</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Nöjen">Nöjen</option>
+                                    <option value="Hälsa">Hälsa</option>
+                                    <option value="Övriga utgifter">Övriga utgifter</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="quick-submit-btn">
+                                <i class="fas fa-plus"></i>
+                                Lägg till
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Utgifter per kategori -->
+                    <div class="board expenses-chart">
+                        <h2>
+                            <i class="fas fa-chart-pie"></i>
+                            Utgifter per kategori
+                        </h2>
+                        <div class="chart-container">
+                            <canvas id="expensesChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Budgetplanering -->
+                    <div class="board budget-planning">
+                        <div class="budget-header">
+                            <h2>
+                                <i class="fas fa-bullseye"></i>
+                                Budgetplanering
+                            </h2>
+                            <span class="budget-date" id="currentMonth">Mars 2024</span>
+                        </div>
+
+                        <div class="budget-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Totalt kvar</span>
+                                <span class="summary-value" id="remainingBudget">0 kr</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Sparat</span>
+                                <span class="summary-value" id="savedAmount">0 kr</span>
+                            </div>
+                        </div>
+
+                        <div class="budget-overview">
+                            <h4>Kategorier</h4>
+                            <div id="categoryBudgets">
+                                <!-- Fylls dynamiskt med kategoribudgetar -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Månadens balans -->
+                    <div class="board monthly-balance">
+                        <h2>
+                            <i class="fas fa-wallet"></i>
+                            Månadens balans
+                        </h2>
+                        <div id="monthlyBalance" class="stat-value">0 kr</div>
+                        <div class="stat-trend">
+                            <i class="fas fa-arrow-up trend-up"></i>
+                            <span id="balanceTrend">0% från förra månaden</span>
+                        </div>
+                        <div class="transaction-list" id="recentTransactions">
+                            <!-- Fylls dynamiskt -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification">
+        <!-- Notifikationer kommer att läggas till här dynamiskt -->
+    </div>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/dashboard.js"></script>
+    <script src="scripts/transaktioner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (!await Auth.protectPage()) {
+                return;
+            }
+            
+            await Auth.updateAuthUI();
+            
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                Auth.logout();
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SimpleSave - Budgetering utan krångel</title>
+    <!-- CSS filer -->
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/simpleSave.css" />
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto" rel="stylesheet">
+    <!-- Font Awesome ikoner -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stil för användarinfo i header -->
+    <style>
+        .user-info {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #f0f7ff;
+            border-radius: 20px;
+            color: #0066cc;
+            font-weight: 500;
+            margin-left: 10px;
+            border: 1px solid #deeaff;
+        }
+        
+        .user-info i {
+            margin-right: 5px;
+        }
+        
+        #logoutBtn {
+            color: #e74c3c;
+        }
+        
+        #logoutBtn:hover {
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header med meny -->
+    <div class="header">
+        <a href="index.html"><img src="../public/logotransparent.png" alt="SimpleSave Logo" width="200" height="47" id="logo"></a>
+        <div class="header-links">
+            <a href="index.html">Hem</a>
+            <a href="#funktioner">Funktioner</a>
+            <a href="#om-oss">Om oss</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="login.html" class="non-auth-dependent">Logga in</a>
+            <a href="simpleSave.html" class="auth-dependent" style="display: none;">Mitt konto</a>
+            <a href="#" id="logoutBtn" class="auth-dependent" style="display: none;">Logga ut</a>
+            <span class="user-info auth-dependent" style="display: none;">Välkommen, </span>
+        </div>
+    </div>
+
+    <main>
+        <!-- Första sektionen med huvudbudskap -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Budgetering utan krångel</h1>
+                <p>Håll koll på dina utgifter utan att koppla din bank. Enkel översikt över vad du har kvar att spendera.</p>
+                <div class="cta-buttons">
+                    <a href="login.html" class="hero-primary-btn">Kom igång gratis</a>
+                    <a href="#" class="hero-secondary-btn">Se hur det fungerar</a>
+                </div>
+            </div>
+            <!-- Visuell representation av appens dashboard -->
+            <div class="hero-image">
+                <div class="dashboard-placeholder">
+                    <!-- Stiliserad mockup av appens gränssnitt -->
+                    <div class="placeholder-header">
+                        <div class="header-dot"></div>
+                        <div class="header-dot"></div>
+                        <div class="header-dot"></div>
+                    </div>
+                    <div class="placeholder-content">
+                        <!-- Budgetöversikt i mockupen -->
+                        <div class="budget-header">
+                            <h3>Din budgetstatus</h3>
+                            <span class="budget-date">Mars 2025</span>
+                        </div>
+                        <!-- Sammanfattning av budget -->
+                        <div class="budget-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">Totalt kvar</span>
+                                <span class="summary-value">4 250 kr</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">Sparat</span>
+                                <span class="summary-value">2 500 kr</span>
+                            </div>
+                        </div>
+                        <!-- Kategoriöversikt med framstegsindikator -->
+                        <div class="budget-overview">
+                            <h4>Kategorier</h4>
+                            <div class="budget-item">
+                                <div class="category-info">
+                                    <i class="fa-solid fa-utensils category-icon"></i>
+                                    <span class="category">Mat</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 65%"></div>
+                                </div>
+                                <span class="amount">1300 kr kvar</span>
+                            </div>
+                            <div class="budget-item">
+                                <div class="category-info">
+                                    <i class="fa-solid fa-film category-icon"></i>
+                                    <span class="category">Nöje</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 40%"></div>
+                                </div>
+                                <span class="amount">600 kr kvar</span>
+                            </div>
+                            <div class="budget-item">
+                                <div class="category-info">
+                                    <i class="fa-solid fa-bus category-icon"></i>
+                                    <span class="category">Transport</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 75%"></div>
+                                </div>
+                                <span class="amount">250 kr kvar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Lista med funktioner -->
+        <section id="funktioner" class="features-section">
+            <h2>Funktioner som förenklar din vardag</h2>
+            <div class="features-container">
+                <!-- Funktion 1: Anpassade kategorier -->
+                <div class="feature-card">
+                    <i class="fa-solid fa-gear"></i>
+                    <h3>Anpassade kategorier</h3>
+                    <p>Skapa egna kategorier för dina utgifter som passar just din livsstil</p>
+                </div>
+                <!-- Funktion 2: Ingen bankkoppling -->
+                <div class="feature-card">
+                    <i class="fa-solid fa-shield"></i>
+                    <h3>Ingen bankkoppling</h3>
+                    <p>Mata in dina inkomster och utgifter manuellt - enkelt och säkert utan att dela känslig information</p>
+                </div>
+                <!-- Funktion 3: Sparmål -->
+                <div class="feature-card">
+                    <i class="fa-solid fa-sack-dollar"></i>
+                    <h3>Sparmål</h3>
+                    <p>Sätt upp personliga sparmål och se hur du närmar dig dem för varje månad</p>
+                </div>
+                <!-- Funktion 4: Färdiga mallar -->
+                <div class="feature-card">
+                    <i class="fa-solid fa-clipboard-list"></i>
+                    <h3>Färdiga mallar</h3>
+                    <p>Kom igång snabbt med våra fördefinierade budgetmallar som du enkelt kan anpassa</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide för hur appen funkar -->
+        <section class="how-it-works">
+            <h2>Så här enkelt är det</h2>
+            <div class="steps-container">
+                <!-- Steg 1: Inkomst -->
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Ange din inkomst</h3>
+                    <p>Lägg in din månadsinkomst efter skatt</p>
+                </div>
+                <!-- Steg 2: Fasta utgifter -->
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Lägg till fasta utgifter</h3>
+                    <p>Hyra, el, försäkringar och andra återkommande kostnader</p>
+                </div>
+                <!-- Steg 3: Budgetfördelning -->
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Fördela resterande budget</h3>
+                    <p>Bestäm hur mycket du vill lägga på olika kategorier som mat, nöje och transport</p>
+                </div>
+                <!-- Steg 4: Uppföljning -->
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Följ dina utgifter</h3>
+                    <p>Registrera dina utgifter och se direkt hur mycket du har kvar i varje kategori</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Om oss -->
+        <section id="om-oss" class="about-section">
+            <div class="about-image-container">
+                <div class="placeholder-image">
+                    <i class="fa-solid fa-people-group"></i>
+                    <p>Teamet bakom SimpleSave</p>
+                </div>
+            </div>
+            <!-- Företagsbeskrivning -->
+            <div class="about-text">
+                <h2>Om SimpleSave</h2>
+                <p>Vi startade SimpleSave med en enkel vision: att göra budgetering enkelt och tillgängligt för alla, utan krångliga bankkopplingar eller komplicerade funktioner.</p>
+                <p>Vår app fokuserar på det viktigaste - att ge dig en tydlig överblick över dina pengar så att du alltid vet hur mycket du har kvar att spendera i olika kategorier.</p>
+                <p>Med SimpleSave får du kontroll över din ekonomi på ett enkelt och intuitivt sätt, utan att behöva dela känslig information.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <!-- Logotyp och slogan -->
+            <div class="footer-logo">
+                <img src="../public/logotransparent.png" alt="SimpleSave Logo" width="150">
+                <p>Enkel budgetering för alla</p>
+            </div>
+            <!-- Snabblänkar -->
+            <div class="footer-links">
+                <h3>Snabblänkar</h3>
+                <ul>
+                    <li><a href="index.html">Hem</a></li>
+                    <li><a href="#funktioner">Funktioner</a></li>
+                    <li><a href="#om-oss">Om oss</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <!-- Juridisk info -->
+            <div class="footer-links">
+                <h3>Juridiskt</h3>
+                <ul>
+                    <li><a href="#">Integritetspolicy</a></li>
+                    <li><a href="#">Användarvillkor</a></li>
+                    <li><a href="#">Cookiepolicy</a></li>
+                </ul>
+            </div>
+            <!-- Sociala medier -->
+            <div class="footer-social">
+                <h3>Följ oss</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSave. Alla rättigheter förbehållna.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript filer läggs sist för snabbare laddning -->
+    <script src="scripts/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Uppdatera användargränssnittet baserat på inloggningsstatus
+            if (window.Auth) {
+                await Auth.updateAuthUI();
+                
+                // Hantera utloggning
+                const logoutBtn = document.getElementById('logoutBtn');
+                if (logoutBtn) {
+                    logoutBtn.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        Auth.logout();
+                    });
+                }
+            }
+            
+            // Hamburgermenyn för mobilversion
+            const hamburger = document.querySelector('.hamburger-menu');
+            const nav = document.querySelector('nav');
+            
+            if (hamburger) {
+                hamburger.addEventListener('click', function() {
+                    nav.classList.toggle('active');
+                    hamburger.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>

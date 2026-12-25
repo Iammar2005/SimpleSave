@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaktioner - SimpleSave</title>
+    <link rel="stylesheet" href="styles/simpleSave.css">
+    <link rel="stylesheet" href="styles/transaktioner.css">
+    <link rel="stylesheet" href="styles/modal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Transaktionsspecifika stilar */
+        .search-container {
+            margin-bottom: 20px;
+            display: flex;
+        }
+
+        .search-container input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+
+        .search-container button {
+            padding: 10px 15px;
+            background-color: #1c70ec;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .transaction-list {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .transaction-list th, .transaction-list td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .transaction-list th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        .transaction-list tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .transaction-list tr:hover {
+            background-color: #e9e9e9;
+        }
+
+        .add-btn {
+            background-color: #1c70ec;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .add-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: #0066cc;
+            margin-right: 10px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            text-decoration: underline;
+        }
+
+        .delete-btn {
+            color: #cc0000;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .pagination button {
+            background-color: #f2f2f2;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            cursor: pointer;
+            margin: 0 5px;
+        }
+
+        .pagination button.active {
+            background-color: #1c70ec;
+            color: white;
+            border: 1px solid #1c70ec;
+        }
+
+        .pagination button:hover:not(.active) {
+            background-color: #ddd;
+        }
+        
+        /* Styling för användarinfo */
+        .user-info {
+            display: inline-block;
+            padding: 8px 12px;
+            background-color: #f0f7ff;
+            border-radius: 20px;
+            color: #0066cc;
+            font-weight: 500;
+            margin-left: 10px;
+            border: 1px solid #deeaff;
+        }
+        
+        .user-info i {
+            margin-right: 5px;
+        }
+        
+        #logoutBtn {
+            color: #e74c3c;
+        }
+        
+        #logoutBtn:hover {
+            color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="index.html"><img src="../public/logotransparent.png" alt="SimpleSave Logo" width="200" height="47" id="logo"></a>
+        <div class="header-links">
+            <a href="index.html">Hem</a>
+            <a href="#funktioner">Funktioner</a>
+            <a href="#om-oss">Om oss</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="login.html" class="non-auth-dependent">Logga in</a>
+            <a href="simpleSave.html" class="auth-dependent">Mitt konto</a>
+            <a href="#" id="logoutBtn" class="auth-dependent">Logga ut</a>
+            <span class="user-info auth-dependent">Välkommen, </span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="navbar">
+            <h2>Meny</h2>
+            <nav class="nav-links">
+                <a href="simpleSave.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Översikt
+                </a>
+                <a href="budgetraknare.html" class="nav-item">
+                    <i class="fas fa-calculator"></i>
+                    Budgeträknare
+                </a>
+                <a href="sparade-budgets.html" class="nav-item">
+                    <i class="fas fa-save"></i>
+                    Sparade Budgetar
+                </a>
+                <a href="transaktioner.html" class="nav-item active">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaktioner
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    Inställningar
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="content-header">
+                <h1>Dina transaktioner</h1>
+                <button id="addTransactionBtn" class="add-btn">
+                    <i class="fas fa-plus"></i>
+                    Lägg till transaktion
+                </button>
+            </div>
+
+            <div class="statistics-cards">
+                <div class="stat-card income-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-arrow-down"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Inkomster</h3>
+                        <p id="totalIncome">0 kr</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card expense-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-arrow-up"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Utgifter</h3>
+                        <p id="totalExpenses">0 kr</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card balance-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Nettoresultat</h3>
+                        <p id="balance">0 kr</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filters">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Sök transaktioner...">
+                    <button id="searchBtn">
+                        <i class="fas fa-search"></i>
+                        Sök
+                    </button>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="dateFilter">Datum:</label>
+                    <input type="date" id="dateFilter">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="categoryFilter">Kategori:</label>
+                    <select id="categoryFilter">
+                        <option value="">Alla kategorier</option>
+                        <optgroup label="Inkomster">
+                            <option value="Lön">Lön</option>
+                            <option value="Bidrag">Bidrag</option>
+                            <option value="Övriga inkomster">Övriga inkomster</option>
+                        </optgroup>
+                        <optgroup label="Utgifter">
+                            <option value="Boende">Boende</option>
+                            <option value="Mat">Mat</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Nöjen">Nöjen</option>
+                            <option value="Hälsa">Hälsa</option>
+                            <option value="Övriga utgifter">Övriga utgifter</option>
+                        </optgroup>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="typeFilter">Typ:</label>
+                    <select id="typeFilter">
+                        <option value="">Alla typer</option>
+                        <option value="income">Inkomster</option>
+                        <option value="expense">Utgifter</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="monthFilter">Månad:</label>
+                    <select id="monthFilter">
+                        <option value="">Alla månader</option>
+                        <!-- Månader fylls i dynamiskt -->
+                    </select>
+                </div>
+            </div>
+
+            <div class="transactions-container">
+                <div class="content-section-header">
+                    <h2>Utgifter per kategori</h2>
+                </div>
+                <div class="transactions-summary">
+                    <div id="categoryChart" class="chart-container">
+                        <!-- Här visas diagrammet -->
+                    </div>
+                </div>
+                
+                <table class="transaction-list">
+                    <thead>
+                        <tr>
+                            <th>Datum</th>
+                            <th>Beskrivning</th>
+                            <th>Kategori</th>
+                            <th>Belopp</th>
+                            <th>Åtgärder</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionTableBody">
+                        <!-- Transaktioner laddas dynamiskt här -->
+                    </tbody>
+                </table>
+
+                <div class="pagination" id="pagination">
+                    <!-- Paginering laddas dynamiskt här -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal för att lägga till/redigera transaktion -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">
+                    <i class="fas fa-plus-circle"></i>
+                    Lägg till transaktion
+                </h3>
+                <button type="button" class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="transactionForm">
+                <div class="modal-body">
+                    <input type="hidden" id="transactionId">
+                    
+                    <div class="form-group">
+                        <label for="transactionDate">
+                            <i class="fas fa-calendar"></i>
+                            Datum
+                        </label>
+                        <input type="date" id="transactionDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transactionDescription">
+                            <i class="fas fa-align-left"></i>
+                            Beskrivning
+                        </label>
+                        <input type="text" id="transactionDescription" placeholder="Ange beskrivning" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transactionCategory">
+                            <i class="fas fa-tag"></i>
+                            Kategori
+                        </label>
+                        <select id="transactionCategory" required>
+                            <option value="">Välj kategori</option>
+                            <optgroup label="Inkomster">
+                                <option value="Bidrag">Bidrag</option>
+                                <option value="Övriga inkomster">Övriga inkomster</option>
+                            </optgroup>
+                            <optgroup label="Utgifter">
+                                <option value="Boende">Boende</option>
+                                <option value="Mat">Mat</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Nöjen">Nöjen</option>
+                                <option value="Hälsa">Hälsa</option>
+                                <option value="Övriga utgifter">Övriga utgifter</option>
+                            </optgroup>
+                        </select>
+                        <small class="form-hint">Välj kategori som matchar transaktionen. Inkomster visas i grönt, utgifter i rött.</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="transactionAmount">
+                            <i class="fas fa-money-bill-wave"></i>
+                            Belopp (SEK)
+                        </label>
+                        <input type="number" id="transactionAmount" step="0.01" placeholder="0.00" required>
+                        <small class="form-hint">Ange beloppet utan tecken. Systemet justerar baserat på kategori.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transactionMerchant">
+                            <i class="fas fa-store"></i>
+                            Mottagare (merchant)
+                        </label>
+                        <input type="text" id="transactionMerchant" placeholder="t.ex. Willys, Coop, McDonald’s">
+                        <div id="suggestion" class="hint" style="display:none;"></div>
+                    </div>
+                    
+                    <div class="form-group remember-row">
+                        <label class="remember-label" for="rememberMerchant">
+                          <input type="checkbox" id="rememberMerchant">
+                          <span>Kom ihåg detta valet</span>
+                        </label>
+                      </div>
+                    
+                    <div class="form-group" style="display: none;">
+                        <label for="transactionType">Typ</label>
+                        <select id="transactionType" required>
+                            <option value="inkomst">Inkomst</option>
+                            <option value="utgift">Utgift</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="cancel-btn" id="cancelTransaction">
+                        <i class="fas fa-times"></i>
+                        Avbryt
+                    </button>
+                    <button type="submit" class="save-btn">
+                        <i class="fas fa-check"></i>
+                        Spara
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal för att bekräfta borttagning -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>
+                    <i class="fas fa-trash"></i>
+                    Bekräfta borttagning
+                </h3>
+                <button type="button" class="close-btn" id="closeDeleteModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Är du säker på att du vill ta bort denna transaktion? Denna åtgärd kan inte ångras.</p>
+                <input type="hidden" id="deleteTransactionId">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="cancel-btn" id="cancelDeleteBtn">
+                    <i class="fas fa-times"></i>
+                    Avbryt
+                </button>
+                <button type="button" class="save-btn delete-btn" id="confirmDeleteBtn">
+                    <i class="fas fa-trash"></i>
+                    Ta bort
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/transaktioner.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            // Skydda sidan - omdirigera om inte inloggad
+            if (!await Auth.protectPage()) {
+                return; // Avsluta om inte autentiserad
+            }
+            
+            // Uppdatera användargränssnittet för inloggad användare
+            await Auth.updateAuthUI();
+            
+            // Hantera utloggning
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                Auth.logout();
+            });
+        });
+    </script>
+</body>
+</html>

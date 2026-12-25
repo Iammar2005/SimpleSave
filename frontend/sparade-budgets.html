@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparade Budgetar - SimpleSave</title>
+    <link rel="stylesheet" href="styles/simpleSave.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="header">
+        <a href="index.html"><img src="../public/logotransparent.png" alt="SimpleSave Logo" width="200" height="47" id="logo"></a>
+        <div class="header-links">
+            <a href="index.html">Hem</a>
+            <a href="#funktioner">Funktioner</a>
+            <a href="#om-oss">Om oss</a>
+            <a href="kontakt.html">Kontakt</a>
+            <a href="login.html" class="non-auth-dependent">Logga in</a>
+            <a href="simpleSave.html" class="auth-dependent">Mitt konto</a>
+            <a href="#" id="logoutBtn" class="auth-dependent">Logga ut</a>
+            <span class="user-info auth-dependent">Välkommen, </span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="navbar">
+            <h2>Meny</h2>
+            <nav class="nav-links">
+                <a href="simpleSave.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    Översikt
+                </a>
+                <a href="budgetraknare.html" class="nav-item">
+                    <i class="fas fa-calculator"></i>
+                    Budgeträknare
+                </a>
+                <a href="sparade-budgets.html" class="nav-item active">
+                    <i class="fas fa-save"></i>
+                    Sparade Budgetar
+                </a>
+                <a href="transaktioner.html" class="nav-item">
+                    <i class="fas fa-exchange-alt"></i>
+                    Transaktioner
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    Inställningar
+                </a>
+            </nav>
+        </div>
+
+        <div class="content">
+            <div class="dashboard-container">
+                <h1>Sparade Budgetar</h1>
+                <div class="saved-budgets-container">
+                    <div id="savedBudgets" class="budgets-grid">
+                        <!-- Budgetar laddas dynamiskt här -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification">
+        <!-- Notifikationer visas här -->
+    </div>
+
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/saved-budgets.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            if (!await Auth.protectPage()) {
+                return;
+            }
+            
+            await Auth.updateAuthUI();
+            
+            document.getElementById('logoutBtn').addEventListener('click', function(e) {
+                e.preventDefault();
+                Auth.logout();
+            });
+        });
+    </script>
+</body>
+</html> 

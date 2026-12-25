@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logga in - SimpleSave</title>
+    <!-- Styling och fonter -->
+    <link rel="stylesheet" href="styles/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Huvudmeny -->
+    <header>
+        <a href="index.html"><img src="../public/logotransparent.png" alt="SimpleSave Logo" width="200" height="47" id="logo"></a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Hem</a></li>
+                <li><a href="#funktioner">Funktioner</a></li>
+                <li><a href="#om-oss">Om oss</a></li>
+                <li><a href="kontakt.html">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Inloggningsformulär -->
+        <div class="login-container">
+            <div class="login-wrapper">
+                <div class="login-form">
+                    <!-- Formulärhuvud -->
+                    <div class="login-header">
+                        <i class="fas fa-user-circle login-icon"></i>
+                        <h1>Välkommen tillbaka!</h1>
+                        <p class="login-subtitle">Logga in för att hantera din budget</p>
+                    </div>
+                    <!-- Inloggningsformulär -->
+                    <form id="loginForm">
+                        <!-- E-post fält -->
+                        <div class="form-group">
+                            <label for="username">
+                                <i class="fas fa-envelope"></i>
+                                E-post
+                            </label>
+                            <input type="email" id="username" name="username" required placeholder="Ange din e-post">
+                        </div>
+                        <!-- Lösenordsfält -->
+                        <div class="form-group">
+                            <label for="password">
+                                <i class="fas fa-lock"></i>
+                                Lösenord
+                            </label>
+                            <input type="password" id="password" name="password" required placeholder="Ange ditt lösenord">
+                        </div>
+                        <!-- Extra alternativ -->
+                        <div class="form-options">
+                            <label class="remember-me">
+                                <input type="checkbox" id="remember">
+                                <span>Kom ihåg mig</span>
+                            </label>
+                            <a href="#" class="forgot-password">Glömt lösenord?</a>
+                        </div>
+                        <button type="submit" class="primary-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Logga in
+                        </button>
+                    </form>
+                    <!-- Länk till registrering -->
+                    <div class="register-link">
+                        <p>Har du inget konto? <a href="register.html">Registrera dig här</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <!-- Logo och slogan -->
+            <div class="footer-logo">
+                <img src="../public/logotransparent.png" alt="SimpleSave Logo" width="150">
+                <p>Enkel budgetering för alla</p>
+            </div>
+            <!-- Meny -->
+            <div class="footer-links">
+                <h3>Snabblänkar</h3>
+                <ul>
+                    <li><a href="home.html">Hem</a></li>
+                    <li><a href="#funktioner">Funktioner</a></li>
+                    <li><a href="#om-oss">Om oss</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 SimpleSave.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/login.js"></script>
+</body>
+</html> 

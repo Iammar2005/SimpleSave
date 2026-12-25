@@ -1,0 +1,616 @@
+/* Import modal styles */
+@import url('modal.css');
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow-x: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 20px;
+  background-color: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+#logo {
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.header-links {
+  display: flex;
+}
+
+.header a {
+  color: #1c70ec;
+  text-decoration: none;
+  padding: 8px 16px;
+  font-size: 16px;
+  background-color: white;
+  border-radius: 5px;
+  margin-left: 15px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.header a:hover {
+  background-color: #f0f7ff;
+}
+
+.main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.navbar {
+  width: 250px;
+  background-color: #1c70ec;
+  color: white;
+  padding-top: 20px;
+  height: 100%;
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+  overflow-y: auto;
+}
+
+.navbar h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.nav-links {
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: background-color 0.2s ease;
+}
+
+.navbar a:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.navbar a.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-left: 4px solid white;
+}
+
+.content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: #f8fafc;
+}
+
+/* Statistikkortet */
+.statistics-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card .stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  margin-right: 16px;
+  font-size: 18px;
+}
+
+.income-card .stat-icon {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.expense-card .stat-icon {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.balance-card .stat-icon {
+  background-color: #e0f2fe;
+  color: #075985;
+}
+
+.stat-info h3 {
+  margin: 0 0 5px 0;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.stat-info p {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.income-card .stat-info p {
+  color: #166534;
+}
+
+.expense-card .stat-info p {
+  color: #991b1b;
+}
+
+/* Transaktionsdiagram */
+.transactions-summary {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.chart-container {
+  width: 100%;
+  height: 300px;
+  position: relative;
+}
+
+/* Styling för diagramtitel */
+.chart-container canvas {
+  margin-top: 20px;
+}
+
+.chart-js-tooltip {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  padding: 8px;
+}
+
+/* Justera Chart.js titel */
+.transactions-summary {
+  text-align: center;
+}
+
+.chart-container .chartjs-title {
+  margin-bottom: 20px;
+  color: #1e293b;
+  font-weight: 600;
+}
+
+.no-data {
+  text-align: center;
+  color: #64748b;
+  padding: 20px;
+  font-style: italic;
+}
+
+/* Transaktionslista */
+.transaction-list {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.transaction-list th {
+  background-color: #f8fafc;
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.transaction-list td {
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #1e293b;
+}
+
+.transaction-list tr:last-child td {
+  border-bottom: none;
+}
+
+.transaction-list tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Knappar och interaktiva element */
+.add-btn {
+  background-color: #1c70ec;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.add-btn:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+.action-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border: none;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.edit-btn {
+  color: #1c70ec;
+  background-color: #e0f2fe;
+}
+
+.edit-btn:hover {
+  background-color: #bae6fd;
+}
+
+.delete-btn {
+  color: #ef4444;
+  background-color: #fee2e2;
+}
+
+.delete-btn:hover {
+  background-color: #fecaca;
+}
+
+/* Sökfält och filter */
+.filters {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.search-container {
+  flex: 1;
+  min-width: 300px;
+  display: flex;
+  gap: 12px;
+}
+
+.search-container input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.search-container input:focus {
+  outline: none;
+  border-color: #1c70ec;
+  box-shadow: 0 0 0 3px rgba(28, 112, 236, 0.1);
+}
+
+.search-container button {
+  padding: 12px 20px;
+  background-color: #1c70ec;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-container button:hover {
+  background-color: #0056b3;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-weight: 500;
+  color: #1e293b;
+}
+
+.filter-group select,
+.filter-group input {
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.filter-group select:focus,
+.filter-group input:focus {
+  outline: none;
+  border-color: #1c70ec;
+  box-shadow: 0 0 0 3px rgba(28, 112, 236, 0.1);
+}
+
+/* Paginering */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.pagination button {
+  padding: 8px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pagination button.active {
+  background-color: #1c70ec;
+  color: white;
+  border-color: #1c70ec;
+}
+
+.pagination button:hover:not(.active) {
+  background-color: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Notifikationer */
+.notification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  padding: 16px 24px;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  transform: translateY(100%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.notification.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.notification.success {
+  background-color: #dcfce7;
+  color: #166534;
+  border-left: 4px solid #22c55e;
+}
+
+.notification.error {
+  background-color: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.notification.info {
+  background-color: #e0f2fe;
+  color: #075985;
+  border-left: 4px solid #0ea5e9;
+}
+
+/* Innehållsheader */
+.content-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.content-header h1 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Sektionsrubrik */
+.content-section-header {
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  position: relative;
+  padding-right: 150px;
+}
+
+.content-section-header h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 18px;
+  font-weight: 600;
+  display: inline-block;
+  position: relative;
+  transform: translateX(10px); 
+}
+
+/* Transaktionsbelopp */
+.income {
+  color: #22c55e;
+  font-weight: 500;
+}
+
+.expense {
+  color: #ef4444;
+  font-weight: 500;
+}
+
+/* Responsivitet */
+@media (max-width: 1024px) {
+  .statistics-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    width: 70px;
+  }
+  
+  .navbar a span {
+    display: none;
+  }
+  
+  .navbar h2 {
+    font-size: 0;
+    margin: 0;
+    padding: 10px 0;
+  }
+  
+  .navbar h2::after {
+    content: "≡";
+    font-size: 24px;
+  }
+  
+  .navbar a {
+    justify-content: center;
+    padding: 15px 0;
+  }
+  
+  .navbar a i {
+    margin-right: 0;
+    font-size: 18px;
+  }
+  
+  .content {
+    padding: 15px;
+  }
+  
+  .statistics-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .filters {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .search-container {
+    min-width: 100%;
+  }
+}
+
+/* Styling för användarinfo */
+.user-info {
+  display: inline-block;
+  padding: 8px 12px;
+  background-color: #f0f7ff;
+  border-radius: 20px;
+  color: #0066cc;
+  font-weight: 500;
+  margin-left: 10px;
+  border: 1px solid #deeaff;
+}
+
+.user-info i {
+  margin-right: 5px;
+}
+
+#logoutBtn {
+  color: #e74c3c;
+}
+
+#logoutBtn:hover {
+  color: #c0392b;
+}
+
+.hint {
+  font-size: 0.9rem;
+  color: #2f6f2f;
+  padding-top: 4px;
+}
+.form-group.inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+//* Force checkbox + text on ONE line, left aligned */
+.remember-row { 
+  margin-top: 10px;
+}
+
+.remember-row .remember-label{
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  cursor: pointer;
+}
+
+.remember-row .remember-label input[type="checkbox"]{
+  margin: 0 !important;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  accent-color: #1e4db7;
+}
+
+.remember-row .remember-label span{
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
